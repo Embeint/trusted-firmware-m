@@ -33,6 +33,20 @@ extern "C" {
 #else
 #define BL2_ROTPK_SIZE    BL2_ROTPK_HASH_SIZE
 #endif /* MCUBOOT_BUILTIN_KEY */
+
+/* The OTP space reserved for each ROTPK can be larger than the ROTPK itself.
+ * This retains the OTP layout of builds that stored a different ROTPK format,
+ * for example full public keys (MCUBOOT_BUILTIN_KEY with TF-M v2.2.x), so that
+ * the secure image can be upgraded without changing the bootloader.
+ */
+#ifdef BL2_ROTPK_OTP_SLOT_SIZE
+#if BL2_ROTPK_OTP_SLOT_SIZE < BL2_ROTPK_SIZE
+#error "BL2_ROTPK_OTP_SLOT_SIZE must not be smaller than BL2_ROTPK_SIZE"
+#endif
+#define BL2_ROTPK_OTP_PADDING   (BL2_ROTPK_OTP_SLOT_SIZE - BL2_ROTPK_SIZE)
+#else
+#define BL2_ROTPK_OTP_PADDING   (0)
+#endif /* BL2_ROTPK_OTP_SLOT_SIZE */
 #endif /* BL2 */
 
 #if (defined(BL2_ROTPK_SIZE) && (BL2_ROTPK_SIZE > 64))
@@ -66,7 +80,13 @@ __PACKED_STRUCT flash_otp_nv_counters_region_t {
 
 #ifdef BL2
         uint8_t bl2_rotpk_0[BL2_ROTPK_SIZE];
+#if BL2_ROTPK_OTP_PADDING > 0
+        uint8_t bl2_rotpk_0_reserved[BL2_ROTPK_OTP_PADDING];
+#endif
         uint8_t bl2_rotpk_1[BL2_ROTPK_SIZE];
+#if BL2_ROTPK_OTP_PADDING > 0
+        uint8_t bl2_rotpk_1_reserved[BL2_ROTPK_OTP_PADDING];
+#endif
 
         uint8_t bl2_nv_counter_0[64];
         uint8_t bl2_nv_counter_1[64];
@@ -74,7 +94,13 @@ __PACKED_STRUCT flash_otp_nv_counters_region_t {
         uint8_t bl2_nv_counter_3[64];
 
         uint8_t bl2_rotpk_2[BL2_ROTPK_SIZE];
+#if BL2_ROTPK_OTP_PADDING > 0
+        uint8_t bl2_rotpk_2_reserved[BL2_ROTPK_OTP_PADDING];
+#endif
         uint8_t bl2_rotpk_3[BL2_ROTPK_SIZE];
+#if BL2_ROTPK_OTP_PADDING > 0
+        uint8_t bl2_rotpk_3_reserved[BL2_ROTPK_OTP_PADDING];
+#endif
 #ifndef OTP_EXCLUDE_BL2_ROTPK_POLICIES
         uint32_t bl2_rotpk_policies;
 #endif /* !OTP_EXCLUDE_BL2_ROTPK_POLICIES */
