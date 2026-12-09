@@ -157,6 +157,7 @@ set(PLATFORM_GPT_LIBRARY                OFF         CACHE BOOL      "Whether to 
 
 set(TFM_DUMMY_PROVISIONING              ON          CACHE BOOL      "Provision with dummy values. NOT to be used in production")
 set(PROFILE_DEFINITION_LARGE            OFF         CACHE BOOL      "Use the 48 byte 'profile_definition' declaration used between v2.2.0 and v2.2.2")
+set(OTP_EXCLUDE_BL2_ROTPK_POLICIES      OFF         CACHE BOOL      "Omit 'bl2_rotpk_policies' from the default OTP layout, as before v2.3.0")
 
 set(BL2_HEADER_SIZE                     0x000       CACHE STRING    "BL2 Header size")
 set(BL2_TRAILER_SIZE                    0x000       CACHE STRING    "BL2 Trailer size")

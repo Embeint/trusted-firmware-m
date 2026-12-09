@@ -75,7 +75,9 @@ __PACKED_STRUCT flash_otp_nv_counters_region_t {
 
         uint8_t bl2_rotpk_2[BL2_ROTPK_SIZE];
         uint8_t bl2_rotpk_3[BL2_ROTPK_SIZE];
+#ifndef OTP_EXCLUDE_BL2_ROTPK_POLICIES
         uint32_t bl2_rotpk_policies;
+#endif /* !OTP_EXCLUDE_BL2_ROTPK_POLICIES */
 #endif /* BL2 */
 
 #ifdef BL1
